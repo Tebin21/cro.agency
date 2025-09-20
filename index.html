@@ -1,0 +1,3522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>Cro Agency - Digital Marketing & IT Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @font-face {
+            font-family: 'Kurdi';
+            src: url('./rabar.TTF') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+        
+        /* Allow text selection for content areas */
+        p, h1, h2, h3, h4, h5, h6, .hero-text, .service-description {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+
+        :root {
+            --primary-red: #dc2626;
+            --primary-black: #1a1a1a;
+            --primary-white: #ffffff;
+            --accent-orange: #f97316;
+            --gray-light: #f8f9fa;
+            --gray-dark: #6b7280;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--primary-black);
+            overflow-x: hidden;
+        }
+
+        .kurdish-text {
+            font-family: 'Kurdi', Arial, sans-serif;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .english-text {
+            font-family: 'Arial', sans-serif;
+            direction: ltr;
+            text-align: left;
+        }
+
+        /* Language-specific body text alignment for all screen sizes */
+        body.kurdish-active .lang-section.active p,
+        body.kurdish-active .lang-section.active .hero-text,
+        body.kurdish-active .lang-section.active .service-description,
+        body.kurdish-active .lang-section.active .about-text,
+        body.kurdish-active .lang-section.active .offer-description {
+            text-align: right !important;
+            direction: rtl;
+        }
+        
+        body.english-active .lang-section.active p,
+        body.english-active .lang-section.active .hero-text,
+        body.english-active .lang-section.active .service-description,
+        body.english-active .lang-section.active .about-text,
+        body.english-active .lang-section.active .offer-description {
+            text-align: left !important;
+            direction: ltr;
+        }
+
+        /* Keep section titles centered for both languages on all devices */
+        .section-title,
+        .hero-text h1,
+        .service-title,
+        .offer-title,
+        .section h2,
+        .section h3 {
+            text-align: center !important;
+        }
+
+        /* Language Switcher in Navigation */
+        .language-switcher {
+            display: flex;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.12), rgba(249, 115, 22, 0.12));
+            border-radius: 10px;
+            padding: 3px;
+            margin-left: 0.6rem;
+            box-shadow: 0 2px 8px rgba(220, 38, 38, 0.15);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(249, 115, 22, 0.25);
+        }
+
+        .lang-btn {
+            background: none;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.8rem;
+            min-width: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lang-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.25), transparent);
+            transition: left 0.4s;
+        }
+
+        .lang-btn:hover::before {
+            left: 100%;
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, var(--primary-red), var(--accent-orange));
+            color: var(--primary-white);
+            box-shadow: 0 1px 6px rgba(220, 38, 38, 0.35);
+            transform: scale(1.03);
+        }
+
+        .lang-btn:hover {
+            background: rgba(249, 115, 22, 0.18);
+            color: var(--primary-white);
+            transform: translateY(-0.5px);
+        }
+
+        .lang-btn.active:hover {
+            background: linear-gradient(135deg, #b91c1c, #ea580c);
+            transform: scale(1.03) translateY(-0.5px);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            direction: ltr !important; /* Force LTR for navigation */
+        }
+
+        .navbar {
+            direction: ltr !important; /* Force navbar to always be LTR */
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-red);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif !important;
+        }
+
+        .logo .letter {
+            display: inline-block;
+            transition: all 0.3s ease;
+            animation: letterFloat 4s ease-in-out infinite;
+            font-family: 'Arial', sans-serif !important;
+        }
+
+        .logo .letter:nth-child(1) { animation-delay: 0s; }
+        .logo .letter:nth-child(2) { animation-delay: 0.2s; }
+        .logo .letter:nth-child(3) { animation-delay: 0.4s; }
+        .logo .letter:nth-child(4) { animation-delay: 0.6s; }
+        .logo .letter:nth-child(5) { animation-delay: 0.8s; }
+        .logo .letter:nth-child(6) { animation-delay: 1s; }
+        .logo .letter:nth-child(7) { animation-delay: 1.2s; }
+        .logo .letter:nth-child(8) { animation-delay: 1.4s; }
+        .logo .letter:nth-child(9) { animation-delay: 1.6s; }
+        .logo .letter:nth-child(10) { animation-delay: 1.8s; }
+
+        @keyframes letterFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                color: var(--primary-red);
+                text-shadow: 0 0 3px rgba(220, 38, 38, 0.2);
+            }
+            25% {
+                transform: translateY(-2px) rotate(0.5deg);
+                color: var(--accent-orange);
+                text-shadow: 0 0 5px rgba(249, 115, 22, 0.3);
+            }
+            50% {
+                transform: translateY(-3px) rotate(-0.3deg);
+                color: #ff6b35;
+                text-shadow: 0 0 6px rgba(255, 107, 53, 0.4);
+            }
+            75% {
+                transform: translateY(-1px) rotate(0.2deg);
+                color: var(--accent-orange);
+                text-shadow: 0 0 4px rgba(249, 115, 22, 0.3);
+            }
+        }
+
+        .logo:hover .letter {
+            animation-duration: 0.5s;
+            transform: scale(1.1);
+        }
+
+        .logo:hover .letter:nth-child(odd) {
+            color: var(--accent-orange);
+            text-shadow: 0 0 20px rgba(249, 115, 22, 0.8);
+        }
+
+        .logo:hover .letter:nth-child(even) {
+            color: var(--primary-red);
+            text-shadow: 0 0 20px rgba(220, 38, 38, 0.8);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+            transition: all 0.3s ease;
+            direction: ltr !important; /* Always keep navigation LTR */
+        }
+
+        /* RTL Navigation Order (Both Languages) */
+        body[dir="rtl"] .nav-menu {
+            flex-direction: row;
+            animation: navFlip 0.4s ease-in-out;
+        }
+        
+        /* Default Navigation Order */
+        .nav-menu {
+            flex-direction: row;
+        }
+        
+        @keyframes navFlip {
+            0% { opacity: 0.7; transform: scaleX(0.95); }
+            100% { opacity: 1; transform: scaleX(1); }
+        }
+        
+        /* Ensure mobile navigation also follows RTL order */
+        body[dir="rtl"] .nav-menu.mobile-active {
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        body[dir="rtl"] .nav-menu.mobile-active li {
+            text-align: center;
+        }
+
+        /* Kurdish-specific mobile menu styling */
+        body.kurdish-active .nav-menu.mobile-active {
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.8rem;
+        }
+
+        body.kurdish-active .nav-menu.mobile-active .nav-link {
+            font-size: 0.7rem;
+            padding: 0.3rem 0.6rem;
+            border-radius: 5px;
+            background: rgba(220, 38, 38, 0.1);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            min-width: auto;
+            width: auto;
+            text-align: center;
+            margin: 0;
+            white-space: nowrap;
+            flex-shrink: 0;
+            font-family: 'Kurdi', Arial, sans-serif;
+        }
+
+        body.kurdish-active .nav-menu.mobile-active .mobile-lang-switcher {
+            display: flex;
+            justify-content: center;
+            gap: 0.4rem;
+            margin-top: 0.6rem;
+            padding-top: 0.6rem;
+            border-top: 1px solid rgba(249, 115, 22, 0.2);
+            width: 100%;
+            flex-basis: 100%;
+            order: 10;
+        }
+
+        body.kurdish-active .mobile-lang-switcher .lang-btn {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.7rem;
+            min-width: 35px;
+            border-radius: 4px;
+            font-family: 'Kurdi', Arial, sans-serif;
+        }
+
+        .nav-link {
+            color: var(--primary-white);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 0.6rem 0.8rem;
+            border-radius: 8px;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-orange);
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 25px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1001;
+            position: relative;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background: var(--primary-white);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+
+        .mobile-menu-btn.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+            background: var(--accent-orange);
+        }
+
+        .mobile-menu-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-btn.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+            background: var(--accent-orange);
+        }
+
+        /* Menu icon animation */
+        .mobile-menu-btn:hover span {
+            background: var(--accent-orange);
+        }
+
+        /* Mobile Menu Overlay */
+        .nav-menu.mobile-active {
+            position: fixed;
+            top: 80px; /* Position below navbar */
+            left: 0;
+            right: 0;
+            width: 100%;
+            height: auto;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            z-index: 1000;
+            display: flex !important;
+            animation: slideDown 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            direction: ltr !important; /* Force mobile menu to be LTR */
+            padding: 1rem;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Navigation items container */
+        .nav-menu.mobile-active .nav-items {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+                backdrop-filter: blur(0px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                backdrop-filter: blur(10px);
+            }
+        }
+
+        .nav-menu.mobile-active .nav-link {
+            font-size: 0.8rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            background: rgba(220, 38, 38, 0.1);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            min-width: auto;
+            width: auto;
+            text-align: center;
+            margin: 0;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(-10px);
+            animation: slideInDown 0.4s ease forwards;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .nav-menu.mobile-active .nav-link:nth-child(1) { animation-delay: 0.1s; }
+        .nav-menu.mobile-active .nav-link:nth-child(2) { animation-delay: 0.15s; }
+        .nav-menu.mobile-active .nav-link:nth-child(3) { animation-delay: 0.2s; }
+        .nav-menu.mobile-active .nav-link:nth-child(4) { animation-delay: 0.25s; }
+        .nav-menu.mobile-active .nav-link:nth-child(5) { animation-delay: 0.3s; }
+
+        @keyframes slideInDown {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .nav-menu.mobile-active .nav-link:hover {
+            background: rgba(220, 38, 38, 0.2);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(220, 38, 38, 0.3);
+        }
+
+        /* Mobile Language Switcher */
+        .mobile-lang-switcher {
+            display: none;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid rgba(249, 115, 22, 0.2);
+            width: 100%;
+            max-width: 200px;
+            order: 10; /* Force to appear after nav items */
+            flex-basis: 100%; /* Force to new line */
+        }
+
+        .nav-menu.mobile-active .mobile-lang-switcher {
+            display: flex;
+            animation: fadeInUp 0.6s ease 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .mobile-lang-switcher .lang-btn {
+            padding: 0.3rem 0.6rem;
+            font-size: 0.75rem;
+            min-width: 40px;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.08), rgba(249, 115, 22, 0.08));
+            border: 1px solid rgba(249, 115, 22, 0.35);
+            border-radius: 5px;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .mobile-lang-switcher .lang-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(249, 115, 22, 0.25), transparent);
+            transition: left 0.4s;
+        }
+
+        .mobile-lang-switcher .lang-btn:hover::before {
+            left: 100%;
+        }
+
+        .mobile-lang-switcher .lang-btn:hover {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.15), rgba(249, 115, 22, 0.15));
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+            border-color: var(--accent-orange);
+        }
+
+        .mobile-lang-switcher .lang-btn.active {
+            background: linear-gradient(135deg, var(--primary-red), var(--accent-orange));
+            color: var(--primary-white);
+            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
+            transform: translateY(-3px) scale(1.06);
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        /* Desktop Language Switcher */
+        .desktop-only {
+            display: flex;
+        }
+
+        @keyframes navLinkPulse {
+            0% {
+                transform: translateY(-3px) scale(1.05);
+                box-shadow: 0 10px 25px rgba(220, 38, 38, 0.4);
+            }
+            50% {
+                transform: translateY(-8px) scale(1.15);
+                box-shadow: 
+                    0 20px 40px rgba(220, 38, 38, 0.8),
+                    0 0 40px rgba(249, 115, 22, 1);
+            }
+            100% {
+                transform: translateY(-5px) scale(1.1);
+                box-shadow: 
+                    0 15px 35px rgba(220, 38, 38, 0.6),
+                    0 0 30px rgba(249, 115, 22, 0.8);
+            }
+        }
+
+        .nav-link:hover:before {
+            left: 0;
+            background: linear-gradient(45deg, 
+                #dc2626, 
+                #f97316, 
+                #ffeb3b, 
+                #f97316, 
+                #dc2626);
+            background-size: 300% 100%;
+            animation: shimmerEffect 0.8s ease-in-out;
+        }
+
+        @keyframes shimmerEffect {
+            0% {
+                background-position: -300% 0;
+            }
+            100% {
+                background-position: 300% 0;
+            }
+        }
+
+        .nav-link.kurdish {
+            font-family: 'Kurdi', Arial, sans-serif;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            width: 0;
+            height: 4px;
+            background: linear-gradient(45deg, var(--accent-orange), #ffeb3b, #ff6b35);
+            background-size: 200% 100%;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform: translateX(-50%);
+            border-radius: 3px;
+            box-shadow: 0 0 15px var(--accent-orange);
+        }
+
+        .nav-link:hover::after {
+            width: 120%;
+            height: 5px;
+            box-shadow: 
+                0 0 25px var(--accent-orange),
+                0 0 35px rgba(249, 115, 22, 0.6),
+                0 5px 15px rgba(220, 38, 38, 0.3);
+            animation: underlineGlow 0.6s ease-out;
+        }
+
+        @keyframes underlineGlow {
+            0% {
+                width: 0;
+                box-shadow: 0 0 5px var(--accent-orange);
+            }
+            50% {
+                width: 140%;
+                box-shadow: 
+                    0 0 30px var(--accent-orange),
+                    0 0 40px rgba(249, 115, 22, 0.8);
+            }
+            100% {
+                width: 120%;
+                box-shadow: 
+                    0 0 25px var(--accent-orange),
+                    0 0 35px rgba(249, 115, 22, 0.6);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, 
+                var(--primary-black) 0%, 
+                #1a1a1a 25%,
+                var(--primary-red) 75%, 
+                var(--accent-orange) 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            animation: heroGlow 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroGlow {
+            0% {
+                box-shadow: inset 0 0 50px rgba(220, 38, 38, 0.2);
+            }
+            100% {
+                box-shadow: inset 0 0 80px rgba(249, 115, 22, 0.3);
+            }
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(220, 38, 38, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(249, 115, 22, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(220, 38, 38, 0.08) 0%, transparent 50%);
+            animation: floatingOrbs 15s ease-in-out infinite;
+        }
+
+        @keyframes floatingOrbs {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg); 
+                filter: hue-rotate(0deg);
+            }
+            33% { 
+                transform: translateY(-20px) rotate(120deg); 
+                filter: hue-rotate(60deg);
+            }
+            66% { 
+                transform: translateY(10px) rotate(240deg); 
+                filter: hue-rotate(120deg);
+            }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--primary-white);
+            margin-bottom: 1rem;
+            animation: slideInLeft 1s ease-out, textGlow 3s ease-in-out infinite alternate;
+            background: linear-gradient(45deg, #fff, #f97316, #dc2626, #fff);
+            background-size: 400% 400%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: slideInLeft 1s ease-out, gradientShift 4s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 10px rgba(255, 255, 255, 0.3); }
+            100% { text-shadow: 0 0 20px rgba(249, 115, 22, 0.6), 0 0 30px rgba(220, 38, 38, 0.4); }
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--gray-light);
+            margin-bottom: 2rem;
+            animation: slideInLeft 1s ease-out 0.2s both, fadeGlow 4s ease-in-out infinite;
+            line-height: 1.6;
+        }
+
+        @keyframes fadeGlow {
+            0%, 100% { 
+                opacity: 0.8; 
+                text-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+            }
+            50% { 
+                opacity: 1; 
+                text-shadow: 0 0 15px rgba(249, 115, 22, 0.3);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--accent-orange), #ff6b35, var(--primary-red));
+            color: var(--primary-white);
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.3);
+            animation: slideInLeft 1s ease-out 0.4s both;
+        }
+
+        .cta-button:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.6s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(220, 38, 38, 0.4), 0 0 20px rgba(249, 115, 22, 0.3);
+            animation: buttonPulse 0.6s ease;
+        }
+
+        .cta-button:hover:before {
+            left: 100%;
+        }
+
+        @keyframes buttonPulse {
+            0% { box-shadow: 0 8px 25px rgba(220, 38, 38, 0.3); }
+            50% { box-shadow: 0 20px 40px rgba(220, 38, 38, 0.6), 0 0 30px rgba(249, 115, 22, 0.4); }
+            100% { box-shadow: 0 15px 35px rgba(220, 38, 38, 0.4), 0 0 20px rgba(249, 115, 22, 0.3); }
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: slideInRight 1s ease-out;
+        }
+
+        .hero-circle {
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        @keyframes circleGlow {
+            0% { 
+                box-shadow: 0 0 30px rgba(220, 38, 38, 0.3), inset 0 0 30px rgba(249, 115, 22, 0.1);
+                transform: scale(1);
+            }
+            100% { 
+                box-shadow: 0 0 80px rgba(249, 115, 22, 0.6), inset 0 0 80px rgba(220, 38, 38, 0.3);
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-circle::before {
+            display: none;
+        }
+
+        @keyframes pulseRing {
+            0%, 100% { 
+                opacity: 0.3; 
+                border-width: 2px;
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 0.7; 
+                border-width: 4px;
+                transform: scale(1.1);
+            }
+        }
+
+        .hero-icon {
+            font-size: 6rem;
+            color: var(--primary-white);
+            animation: iconFloat 4s ease-in-out infinite, iconGlow 3s ease-in-out infinite alternate;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Hero Image and Effects */
+        .hero-image-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-logo {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 0 30px rgba(249, 115, 22, 0.5),
+                0 0 60px rgba(220, 38, 38, 0.3),
+                inset 0 0 30px rgba(255, 255, 255, 0.1);
+            animation: logoFloat 6s ease-in-out infinite, logoGlow 4s ease-in-out infinite alternate;
+            transition: all 0.3s ease;
+        }
+
+        .hero-logo:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 
+                0 0 50px rgba(249, 115, 22, 0.8),
+                0 0 80px rgba(220, 38, 38, 0.5),
+                inset 0 0 50px rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg) scale(1);
+            }
+            33% { 
+                transform: translateY(-10px) rotate(2deg) scale(1.02);
+            }
+            66% { 
+                transform: translateY(5px) rotate(-1deg) scale(0.98);
+            }
+        }
+
+        @keyframes logoGlow {
+            0% { 
+                box-shadow: 
+                    0 0 20px rgba(249, 115, 22, 0.3),
+                    0 0 40px rgba(220, 38, 38, 0.2),
+                    inset 0 0 20px rgba(255, 255, 255, 0.1);
+            }
+            100% { 
+                box-shadow: 
+                    0 0 40px rgba(249, 115, 22, 0.7),
+                    0 0 70px rgba(220, 38, 38, 0.4),
+                    inset 0 0 40px rgba(255, 255, 255, 0.2);
+            }
+        }
+
+        /* Sparkles Animation - REMOVED */
+
+        /* Animated Border for Logo */
+        .animated-border {
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, 
+                #ff6b35, #f97316, #dc2626, #b91c1c, 
+                #7c2d12, #dc2626, #f97316, #ff6b35);
+            background-size: 400% 400%;
+            animation: 
+                borderRotate1 6s linear 0s 1,
+                borderRotate2 5s linear 6s 1,
+                borderRotate3 7s linear 11s 1,
+                borderGlow 4s ease-in-out infinite alternate;
+            z-index: -1;
+            opacity: 0.8;
+            filter: blur(1px);
+        }
+
+        @keyframes borderRotate1 {
+            0% { 
+                background-position: 0% 50%;
+                transform: rotate(0deg);
+            }
+            50% { 
+                background-position: 100% 50%;
+            }
+            100% { 
+                background-position: 0% 50%;
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes borderRotate2 {
+            0% { 
+                background-position: 0% 50%;
+                transform: rotate(0deg) scale(1);
+            }
+            25% { 
+                background-position: 50% 100%;
+                transform: rotate(90deg) scale(1.1);
+            }
+            50% { 
+                background-position: 100% 50%;
+                transform: rotate(180deg) scale(0.9);
+            }
+            75% { 
+                background-position: 50% 0%;
+                transform: rotate(270deg) scale(1.05);
+            }
+            100% { 
+                background-position: 0% 50%;
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        @keyframes borderRotate3 {
+            0% { 
+                background-position: 0% 50%;
+                transform: rotate(0deg);
+                filter: blur(1px) hue-rotate(0deg);
+            }
+            33% { 
+                background-position: 100% 100%;
+                transform: rotate(120deg);
+                filter: blur(2px) hue-rotate(60deg);
+            }
+            66% { 
+                background-position: 50% 0%;
+                transform: rotate(240deg);
+                filter: blur(0.5px) hue-rotate(120deg);
+            }
+            100% { 
+                background-position: 0% 50%;
+                transform: rotate(360deg);
+                filter: blur(1px) hue-rotate(0deg);
+            }
+        }
+
+        .hero-image-container:hover .animated-border {
+            animation: borderExpand 0.5s ease-out forwards;
+        }
+
+        @keyframes borderRotate {
+            0% { 
+                background-position: 0% 50%;
+                transform: rotate(0deg);
+            }
+            50% { 
+                background-position: 100% 50%;
+            }
+            100% { 
+                background-position: 0% 50%;
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes borderGlow {
+            0% { 
+                box-shadow: 
+                    0 0 20px rgba(249, 115, 22, 0.5),
+                    0 0 40px rgba(220, 38, 38, 0.3),
+                    inset 0 0 20px rgba(255, 255, 255, 0.1);
+                opacity: 0.6;
+            }
+            100% { 
+                box-shadow: 
+                    0 0 40px rgba(249, 115, 22, 0.8),
+                    0 0 60px rgba(220, 38, 38, 0.6),
+                    inset 0 0 30px rgba(255, 255, 255, 0.2);
+                opacity: 1;
+            }
+        }
+
+        @keyframes borderPulse {
+            0%, 100% { 
+                transform: scale(1) rotate(0deg);
+                filter: blur(1px);
+            }
+            50% { 
+                transform: scale(1.1) rotate(180deg);
+                filter: blur(0px);
+            }
+        }
+
+        @keyframes borderExpand {
+            0% { 
+                top: -15px; left: -15px; right: -15px; bottom: -15px;
+                opacity: 0.8;
+            }
+            100% { 
+                top: -25px; left: -25px; right: -25px; bottom: -25px;
+                opacity: 1;
+            }
+        }
+
+        /* Enhanced Logo Hover Effects */
+        .hero-logo:hover {
+            transform: scale(1.15) rotate(10deg);
+            box-shadow: 
+                0 0 60px rgba(249, 115, 22, 1),
+                0 0 100px rgba(220, 38, 38, 0.8),
+                inset 0 0 60px rgba(255, 255, 255, 0.3);
+            filter: brightness(1.2) contrast(1.1);
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .hero-image-container:hover .glow-orb {
+            animation-duration: 2s;
+            transform: scale(1.5);
+            opacity: 1;
+        }
+
+        /* Explosion Bubble Effect */
+        .explosion-bubble {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, 
+                rgba(220, 38, 38, 0.9) 0%, 
+                rgba(249, 115, 22, 0.9) 50%,
+                rgba(220, 38, 38, 0.9) 100%);
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            opacity: 0;
+            z-index: 10;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 
+                0 0 20px rgba(220, 38, 38, 0.6),
+                inset 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .explosion-bubble-ku {
+            font-family: 'Kurdi', Arial, sans-serif;
+            direction: rtl;
+        }
+
+        .bubble-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-align: center;
+            white-space: nowrap;
+            opacity: 0;
+            transition: all 0.3s ease;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+            padding: 0 10px;
+        }
+
+        .hero-image-container:hover .explosion-bubble {
+            opacity: 1;
+            width: 280px;
+            height: 80px;
+            border-radius: 40px;
+            transform: translate(-50%, -50%) scale(1);
+            animation: explosionPop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 
+                0 15px 35px rgba(220, 38, 38, 0.4),
+                0 5px 15px rgba(0, 0, 0, 0.2),
+                inset 0 0 30px rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-image-container:hover .bubble-text {
+            opacity: 1;
+            font-size: 1rem;
+            animation: textPop 0.4s ease 0.2s both;
+        }
+
+        .hero-image-container:hover .hero-logo {
+            opacity: 0.4;
+            filter: blur(3px) brightness(0.7);
+            transform: scale(0.9);
+        }
+
+        @keyframes explosionPop {
+            0% {
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            30% {
+                width: 100px;
+                height: 100px;
+                border-radius: 50%;
+                opacity: 0.8;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+            60% {
+                width: 320px;
+                height: 90px;
+                border-radius: 45px;
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+            100% {
+                width: 280px;
+                height: 80px;
+                border-radius: 40px;
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        @keyframes textPop {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            50% {
+                opacity: 0.8;
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        /* Glow Orbs */
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: orbFloat 8s ease-in-out infinite;
+        }
+
+        .glow-orb-1 {
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(249, 115, 22, 0.8) 0%, transparent 70%);
+            top: 30%;
+            left: 15%;
+            animation-delay: 0s;
+            box-shadow: 0 0 20px rgba(249, 115, 22, 0.6);
+        }
+
+        .glow-orb-2 {
+            width: 15px;
+            height: 15px;
+            background: radial-gradient(circle, rgba(220, 38, 38, 0.8) 0%, transparent 70%);
+            bottom: 30%;
+            right: 20%;
+            animation-delay: 2s;
+            box-shadow: 0 0 15px rgba(220, 38, 38, 0.6);
+        }
+
+        .glow-orb-3 {
+            width: 25px;
+            height: 25px;
+            background: radial-gradient(circle, rgba(255, 235, 59, 0.7) 0%, transparent 70%);
+            top: 70%;
+            left: 25%;
+            animation-delay: 4s;
+            box-shadow: 0 0 25px rgba(255, 235, 59, 0.5);
+        }
+
+        @keyframes orbFloat {
+            0%, 100% {
+                transform: translate(0px, 0px) scale(1);
+                opacity: 0.7;
+            }
+            25% {
+                transform: translate(30px, -20px) scale(1.2);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(-20px, -40px) scale(0.8);
+                opacity: 0.5;
+            }
+            75% {
+                transform: translate(-30px, 10px) scale(1.1);
+                opacity: 0.9;
+            }
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        @keyframes iconGlow {
+            0% { 
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+                filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+            }
+            100% { 
+                text-shadow: 0 0 40px rgba(255, 255, 255, 0.8), 0 0 60px rgba(249, 115, 22, 0.4);
+                filter: drop-shadow(0 0 20px rgba(249, 115, 22, 0.6));
+            }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Contact Card Hover Effects */
+        .contact-card:hover {
+            transform: translateY(-15px) scale(1.05) rotate(5deg);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+
+        .contact-card:hover div[style*="font-size: 2rem"] {
+            animation: spinBounce 1.2s ease-in-out infinite;
+            color: #ffeb3b !important;
+            text-shadow: 0 0 30px rgba(255,255,255,1);
+        }
+
+        @keyframes spinBounce {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(90deg) scale(1.3); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            75% { transform: rotate(270deg) scale(1.3); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        @keyframes cardPulse {
+            0%, 100% { 
+                transform: scale(1) rotate(0deg);
+                box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            }
+            50% { 
+                transform: scale(1.02) rotate(1deg);
+                box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            }
+        }
+
+        .contact-card {
+            animation: cardPulse 3s ease-in-out infinite;
+        }
+
+        .contact-card:nth-child(1) { animation-delay: 0s; }
+        .contact-card:nth-child(2) { animation-delay: 0.5s; }
+        .contact-card:nth-child(3) { animation-delay: 1s; }
+        .contact-card:nth-child(4) { animation-delay: 1.5s; }
+
+        /* Section Styles */
+        .section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .section:nth-child(even) {
+            background: var(--gray-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 3rem;
+            color: var(--primary-black);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-red);
+            border-radius: 2px;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, var(--primary-white) 0%, #f8f9fa 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(220, 38, 38, 0.1);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            right: 0;
+            height: 100%;
+            background: linear-gradient(45deg, 
+                rgba(220, 38, 38, 0.05), 
+                rgba(249, 115, 22, 0.05), 
+                transparent);
+            transition: all 0.6s ease;
+            z-index: 1;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-red), var(--accent-orange), #ff6b35);
+            background-size: 200% 100%;
+            animation: gradientSlide 3s ease-in-out infinite;
+        }
+
+        @keyframes gradientSlide {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(220, 38, 38, 0.2), 0 0 30px rgba(249, 115, 22, 0.1);
+            border-color: var(--accent-orange);
+        }
+
+        .service-card:hover::before {
+            left: 0;
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, var(--primary-red), var(--accent-orange));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 2;
+            animation: iconBounce 3s ease-in-out infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-5px) rotate(-2deg); }
+            75% { transform: translateY(-2px) rotate(2deg); }
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+            filter: drop-shadow(0 5px 15px rgba(220, 38, 38, 0.3));
+        }
+
+        .service-title {
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-bottom: 1.2rem;
+            color: var(--primary-black);
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-title {
+            color: var(--primary-red);
+            transform: translateX(5px);
+        }
+
+        .service-description {
+            color: var(--gray-dark);
+            line-height: 1.7;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-description {
+            color: var(--primary-black);
+            transform: translateX(3px);
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--gray-dark);
+        }
+
+        .about-visual {
+            display: flex;
+            justify-content: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--primary-white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-red);
+        }
+
+        .stat-label {
+            color: var(--gray-dark);
+            font-weight: 500;
+        }
+
+        /* Offers Section */
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .offer-card {
+            background: var(--primary-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .offer-header {
+            background: linear-gradient(135deg, var(--primary-red), var(--accent-orange));
+            color: var(--primary-white);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .offer-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .offer-price {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .offer-body {
+            padding: 2rem;
+        }
+
+        .offer-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .offer-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .offer-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-red);
+            font-weight: bold;
+        }
+
+        .offer-button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-black);
+            color: var(--primary-white);
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .offer-button:hover {
+            background: var(--primary-red);
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-form {
+            background: var(--primary-white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-black);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-red);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary-red);
+            color: var(--primary-white);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent-orange);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--primary-white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--primary-red);
+            width: 40px;
+            text-align: center;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, var(--primary-black) 0%, #1a1a1a 50%, var(--primary-black) 100%);
+            color: var(--primary-white);
+            padding: 1.2rem 0 0.7rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            direction: ltr !important;
+            font-family: 'Arial', sans-serif !important;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-red), var(--accent-orange), var(--primary-red));
+            background-size: 200% 100%;
+            animation: gradientSlide 4s ease-in-out infinite;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            direction: ltr !important;
+            font-family: 'Arial', sans-serif !important;
+        }
+
+        .footer-section h3 {
+            color: var(--primary-red);
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .footer-section {
+            direction: ltr !important;
+            text-align: left !important;
+            font-family: 'Arial', sans-serif !important;
+        }
+
+        .footer-section p {
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-top: 0.8rem;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(45deg, var(--primary-red), var(--accent-orange));
+            color: var(--primary-white);
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            font-size: 1.1rem;
+        }
+
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.5s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-8px) scale(1.1) rotate(360deg);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.4);
+        }
+
+        .social-link:hover::before {
+            left: 100%;
+        }
+
+        /* Hidden Language Sections */
+        .lang-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            min-height: 100vh; /* Prevent layout shifts */
+        }
+
+        .lang-section.active {
+            display: block;
+            opacity: 1;
+            animation: fadeInContent 0.4s ease-in-out;
+        }
+
+        /* Smooth text direction transition */
+        .lang-section p,
+        .lang-section .hero-text,
+        .lang-section .service-description,
+        .lang-section .about-text,
+        .lang-section .offer-description {
+            transition: text-align 0.3s ease, direction 0.3s ease;
+        }
+
+        /* Prevent flash during language switch */
+        .lang-section:not(.active) {
+            position: absolute;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        @keyframes fadeInContent {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Text Direction Control for Kurdish and English */
+        .section#services .service-title,
+        .section#services .service-description,
+        .section#about h3,
+        .section#about p,
+        .section#about ul,
+        .section#about li {
+            direction: ltr !important;
+            text-align: left !important;
+            font-family: 'Arial', sans-serif !important;
+        }
+
+        .section#services-ku .service-title,
+        .section#services-ku .service-description,
+        .section#about-ku h3,
+        .section#about-ku p,
+        .section#about-ku ul,
+        .section#about-ku li {
+            direction: rtl !important;
+            text-align: right !important;
+            font-family: 'Kurdi', Arial, sans-serif !important;
+        }
+
+        /* Responsive Text Direction for Mobile */
+        @media (max-width: 430px) {
+            /* English sections - Left to Right */
+            .section#services .service-title,
+            .section#services .service-description,
+            .section#about h3,
+            .section#about p {
+                direction: ltr !important;
+                text-align: left !important;
+                font-family: 'Arial', sans-serif !important;
+            }
+
+            /* Kurdish sections - Right to Left */
+            .section#services-ku .service-title,
+            .section#services-ku .service-description,
+            .section#about-ku h3,
+            .section#about-ku p {
+                direction: rtl !important;
+                text-align: right !important;
+                font-family: 'Kurdi', Arial, sans-serif !important;
+            }
+
+            /* Lists styling for mobile */
+            .section#about ul {
+                text-align: left !important;
+                direction: ltr !important;
+                margin: 1rem 0 !important;
+                padding-left: 1.5rem !important;
+                padding-right: 0 !important;
+            }
+
+            .section#about-ku ul {
+                text-align: right !important;
+                direction: rtl !important;
+                margin: 1rem 0 !important;
+                padding-right: 1.5rem !important;
+                padding-left: 0 !important;
+            }
+
+            /* Service cards mobile adjustment */
+            .service-card {
+                text-align: center !important;
+                padding: 1.5rem !important;
+            }
+
+            .section#services .service-card .service-title,
+            .section#services .service-card .service-description {
+                text-align: left !important;
+                direction: ltr !important;
+            }
+
+            .section#services-ku .service-card .service-title,
+            .section#services-ku .service-card .service-description {
+                text-align: right !important;
+                direction: rtl !important;
+            }
+        }
+
+        /* Beautiful Language Switch Background Effects */
+        .lang-transition-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, 
+                rgba(220, 38, 38, 0.1), 
+                rgba(249, 115, 22, 0.1), 
+                rgba(220, 38, 38, 0.1));
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            pointer-events: none;
+        }
+
+        .lang-transition-overlay.active {
+            opacity: 1;
+            visibility: visible;
+            animation: gradientWave 0.8s ease-in-out;
+        }
+
+        @keyframes gradientWave {
+            0% {
+                background: linear-gradient(45deg, 
+                    rgba(220, 38, 38, 0.05), 
+                    rgba(249, 115, 22, 0.05), 
+                    rgba(220, 38, 38, 0.05));
+                transform: scale(0.95);
+            }
+            50% {
+                background: linear-gradient(45deg, 
+                    rgba(220, 38, 38, 0.15), 
+                    rgba(249, 115, 22, 0.15), 
+                    rgba(220, 38, 38, 0.15));
+                transform: scale(1.02);
+            }
+            100% {
+                background: linear-gradient(45deg, 
+                    rgba(220, 38, 38, 0.08), 
+                    rgba(249, 115, 22, 0.08), 
+                    rgba(220, 38, 38, 0.08));
+                transform: scale(1);
+            }
+        }
+
+        /* Floating particles during language switch */
+        .lang-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9998;
+            pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .lang-particles.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary-red), var(--accent-orange));
+            border-radius: 50%;
+            animation: floatParticle 1.2s ease-out forwards;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+                transform: translateY(80vh) scale(1);
+            }
+            80% {
+                opacity: 0.8;
+                transform: translateY(20vh) scale(0.8);
+            }
+            100% {
+                transform: translateY(-10vh) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Ripple effect from language buttons */
+        .lang-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lang-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, 
+                rgba(255, 255, 255, 0.3) 0%, 
+                rgba(220, 38, 38, 0.2) 50%, 
+                transparent 100%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.6s ease;
+            pointer-events: none;
+        }
+
+        .lang-btn.ripple-effect::before {
+            width: 300px;
+            height: 300px;
+            animation: rippleWave 0.8s ease-out;
+        }
+
+        @keyframes rippleWave {
+            0% {
+                width: 0;
+                height: 0;
+                opacity: 1;
+            }
+            50% {
+                width: 150px;
+                height: 150px;
+                opacity: 0.8;
+            }
+            100% {
+                width: 300px;
+                height: 300px;
+                opacity: 0;
+            }
+        }
+
+        /* Mobile Responsive Design */
+        
+        /* Mobile First - Proper Responsive Design for all iPhone models including Pro Max */
+        @media screen and (max-width: 430px) {
+            .navbar {
+                padding: 0.8rem 0;
+                position: fixed;
+                z-index: 1001;
+            }
+            
+            .nav-container {
+                padding: 0 1rem;
+                flex-wrap: nowrap;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            .logo {
+                font-size: 1.4rem;
+                flex-shrink: 0;
+            }
+            
+            .logo .letter {
+                font-size: 1.4rem;
+            }
+            
+            .nav-right {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            .mobile-menu-btn {
+                display: flex;
+                width: 25px;
+                height: 20px;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+            
+            .desktop-only {
+                display: none;
+            }
+            
+            .language-switcher {
+                gap: 0.1rem;
+                margin-left: 0.3rem;
+                padding: 2px;
+                border-radius: 6px;
+                background: linear-gradient(135deg, rgba(220, 38, 38, 0.1), rgba(249, 115, 22, 0.1));
+            }
+            
+            .lang-btn {
+                padding: 4px 6px;
+                font-size: 0.7rem;
+                min-width: 24px;
+                border-radius: 4px;
+            }
+            
+            .hero {
+                padding-top: 100px;
+                min-height: 100vh;
+                background-attachment: scroll;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 1.5rem;
+                padding: 0 1rem;
+            }
+            
+            .hero-text h1 {
+                font-size: 1.8rem;
+                line-height: 1.2;
+                margin-bottom: 0.8rem;
+            }
+            
+            .hero-text p {
+                font-size: 0.9rem;
+                margin-bottom: 1.2rem;
+                line-height: 1.4;
+            }
+            
+            .cta-button {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+                width: 100%;
+                max-width: 250px;
+                margin: 0 auto;
+                display: block;
+                text-align: center;
+            }
+            
+            .hero-circle {
+                width: 200px;
+                height: 200px;
+                margin: 0 auto;
+            }
+            
+            .hero-image-container {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .hero-logo {
+                width: 130px;
+                height: 130px;
+            }
+            
+            .animated-border {
+                top: -8px;
+                left: -8px;
+                right: -8px;
+                bottom: -8px;
+            }
+            
+            .hero-image-container:hover .animated-border {
+                top: -12px;
+                left: -12px;
+                right: -12px;
+                bottom: -12px;
+            }
+            
+            .glow-orb-1 {
+                width: 8px;
+                height: 8px;
+            }
+            
+            .glow-orb-2 {
+                width: 6px;
+                height: 6px;
+            }
+            
+            .glow-orb-3 {
+                width: 10px;
+                height: 10px;
+            }
+            
+            .explosion-bubble {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .hero-image-container:hover .explosion-bubble {
+                width: 200px;
+                height: 60px;
+                border-radius: 30px;
+            }
+            
+            .bubble-text {
+                font-size: 0.75rem;
+            }
+            
+            .hero-image-container:hover .bubble-text {
+                font-size: 0.8rem;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .section {
+                padding: 2.5rem 0;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+                margin-bottom: 1.5rem;
+                text-align: center;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            
+            .service-card {
+                padding: 1.2rem;
+                margin: 0;
+            }
+            
+            .service-icon {
+                font-size: 2rem;
+            }
+            
+            .service-title {
+                font-size: 1.2rem;
+            }
+            
+            /* Mobile Text Direction Overrides */
+            .section#services .service-card,
+            .section#about .about-text {
+                direction: ltr !important;
+                text-align: left !important;
+            }
+            
+            .section#services-ku .service-card,
+            .section#about-ku .about-text {
+                direction: rtl !important;
+                text-align: right !important;
+            }
+            
+            .section#services .service-title,
+            .section#services .service-description {
+                direction: ltr !important;
+                text-align: left !important;
+                font-family: 'Arial', sans-serif !important;
+            }
+            
+            .section#services-ku .service-title,
+            .section#services-ku .service-description {
+                direction: rtl !important;
+                text-align: right !important;
+                font-family: 'Kurdi', Arial, sans-serif !important;
+            }
+            
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.8rem;
+            }
+            
+            .stat-item {
+                padding: 0.8rem;
+            }
+            
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            
+            .offers-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .offer-card {
+                margin: 0 0.5rem;
+            }
+            
+            .contact-form {
+                padding: 1.2rem;
+            }
+            
+            .form-group input,
+            .form-group textarea {
+                padding: 0.7rem;
+                font-size: 0.9rem;
+            }
+            
+            .footer {
+                padding: 1rem 0 0.6rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 0.6rem;
+                text-align: center;
+            }
+            
+            /* Mobile Text Direction for Specific Texts */
+            .section#services h3[style*="Social Media Management"],
+            .section#services h3[style*="Logo Design"],
+            .section#services h3[style*="Page Sponsorship"],
+            .section#services h3[style*="IT Problem Solving"],
+            .section#services h3[style*="Security Camera Systems"],
+            .section#services h3[style*="Graphic Design"],
+            .section#about h3[style*="Why Do You Need"],
+            .section#about h3[style*="Our Advantage"] {
+                direction: ltr !important;
+                text-align: left !important;
+                font-family: 'Arial', sans-serif !important;
+            }
+            
+            .section#services-ku h3[style*="بەڕێوەبردنی"],
+            .section#services-ku h3[style*="دروستکردنی"],
+            .section#services-ku h3[style*="سپۆنسەرکردنی"],
+            .section#services-ku h3[style*="چارەسەرکردنی"],
+            .section#services-ku h3[style*="کامێرای"],
+            .section#services-ku h3[style*="گرافیک"],
+            .section#about-ku h3[style*="بۆچی"],
+            .section#about-ku h3[style*="سوودی"] {
+                direction: rtl !important;
+                text-align: right !important;
+                font-family: 'Kurdi', Arial, sans-serif !important;
+            }
+            
+            .footer p {
+                font-size: 0.75rem;
+                line-height: 1.2;
+                margin: 0;
+                opacity: 0.85;
+            }
+            
+            .social-links {
+                gap: 0.5rem;
+                margin-top: 0.5rem;
+            }
+            
+            .social-link {
+                width: 36px;
+                height: 36px;
+                font-size: 0.9rem;
+            }
+            
+            /* Contact section mobile optimization */
+            .section#contact div[style*="display: flex"],
+            .section#contact-ku div[style*="display: flex"] {
+                flex-direction: row !important;
+                justify-content: center !important;
+                align-items: center !important;
+                gap: 1rem !important;
+                flex-wrap: wrap !important;
+            }
+            
+            .section#contact div[style*="width: 90px"],
+            .section#contact-ku div[style*="width: 90px"] {
+                width: 60px !important;
+                height: 60px !important;
+            }
+            
+            .section#contact div[style*="font-size: 2.2rem"],
+            .section#contact-ku div[style*="font-size: 2.2rem"] {
+                font-size: 1.5rem !important;
+            }
+            
+            .section#contact div[style*="padding: 1.5rem"],
+            .section#contact-ku div[style*="padding: 1.5rem"] {
+                padding: 1rem !important;
+            }
+        }
+        
+        /* Tablets - 768px to 1024px */
+        @media screen and (min-width: 769px) and (max-width: 1024px) {
+            .nav-menu {
+                gap: 0.8rem;
+            }
+            
+            .nav-link {
+                padding: 0.5rem 0.7rem;
+                font-size: 0.95rem;
+            }
+            
+            .hero-content {
+                gap: 3rem;
+                padding: 0 2rem;
+            }
+            
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* Safe area adjustments for iPhone X and newer including Pro Max */
+        @supports (padding: max(0px)) {
+            .navbar {
+                padding-left: max(1rem, env(safe-area-inset-left));
+                padding-right: max(1rem, env(safe-area-inset-right));
+                padding-top: max(1rem, env(safe-area-inset-top));
+            }
+            
+            .nav-container {
+                padding-left: max(2rem, env(safe-area-inset-left));
+                padding-right: max(2rem, env(safe-area-inset-right));
+            }
+            
+            .hero {
+                padding-top: max(100px, calc(100px + env(safe-area-inset-top)));
+            }
+            
+            .nav-menu.mobile-active {
+                padding-top: max(2rem, env(safe-area-inset-top));
+                padding-bottom: max(2rem, env(safe-area-inset-bottom));
+                padding-left: max(1rem, env(safe-area-inset-left));
+                padding-right: max(1rem, env(safe-area-inset-right));
+            }
+            
+            .footer {
+                padding-bottom: max(1rem, env(safe-area-inset-bottom));
+            }
+        }
+        
+        /* Landscape orientation adjustments */
+        @media screen and (max-height: 500px) and (orientation: landscape) {
+            .hero {
+                padding-top: 80px;
+                min-height: 100vh;
+            }
+            
+            .hero-content {
+                gap: 1rem;
+            }
+            
+            .hero-text h1 {
+                font-size: 1.8rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            .hero-text p {
+                font-size: 0.95rem;
+                margin-bottom: 1rem;
+            }
+            
+            .hero-circle {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .hero-icon {
+                font-size: 2.5rem;
+            }
+            
+            .section {
+                padding: 2rem 0;
+            }
+        }
+
+        /* Enhanced Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px) scale(0.9);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            animation: bounceIn 0.8s ease;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8);
+            }
+            60% {
+                opacity: 1;
+                transform: translateY(-10px) scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.5) rotate(10deg);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+            animation: scaleRotate 0.8s ease;
+        }
+
+        @keyframes scaleRotate {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) rotate(45deg);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.1) rotate(-5deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Beautiful Language Switch Effects -->
+    <div class="lang-transition-overlay" id="langOverlay"></div>
+    <div class="lang-particles" id="langParticles"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="letter">C</span>
+                <span class="letter">r</span>
+                <span class="letter">o</span>
+                <span class="letter">&nbsp;</span>
+                <span class="letter">A</span>
+                <span class="letter">g</span>
+                <span class="letter">e</span>
+                <span class="letter">n</span>
+                <span class="letter">c</span>
+                <span class="letter">y</span>
+            </a>
+            <div class="nav-right">
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#contact" class="nav-link" data-en="Contact" data-ku="پەیوەندی">Contact</a></li>
+                    <li><a href="#offers" class="nav-link" data-en="Offers" data-ku="پێشکەشکراوەکان">Offers</a></li>
+                    <li><a href="#about" class="nav-link" data-en="About" data-ku="دەربارە">About</a></li>
+                    <li><a href="#services" class="nav-link" data-en="Services" data-ku="خزمەتگوزاریەکان">Services</a></li>
+                    <li><a href="#home" class="nav-link" data-en="Home" data-ku="سەرەتا">Home</a></li>
+                    <!-- Mobile Language Switcher -->
+                    <li class="mobile-lang-switcher">
+                        <button class="lang-btn active" onclick="switchLanguage('en', this)">EN</button>
+                        <button class="lang-btn" onclick="switchLanguage('ku', this)">کوردی</button>
+                    </li>
+                </ul>
+                <div class="language-switcher desktop-only">
+                    <button class="lang-btn active" onclick="switchLanguage('en', this)">EN</button>
+                    <button class="lang-btn" onclick="switchLanguage('ku', this)">کوردی</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- English Version -->
+    <div class="lang-section active english-text" id="content-en">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Transform Your Business with Digital Excellence</h1>
+                    <p>We are a solutions-driven agency dedicated to helping businesses stay connected, secure, and visible. <br>
+At our core, we exist to simplify the digital and technical challenges businesses face, so our clients can focus on what they do, best - running and growing their business.</p>
+                    <a href="#offers" class="cta-button">
+                        <i class="fas fa-rocket"></i> Get Started Today
+                    </a>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-circle">
+                        <div class="hero-image-container">
+                            <img src="cro.jpg" alt="Cro Agency Logo" class="hero-logo">
+                            <div class="animated-border"></div>
+                            <div class="explosion-bubble">
+                                <div class="bubble-text">Trust us, we make your work easier</div>
+                            </div>
+                            <div class="glow-orb glow-orb-1"></div>
+                            <div class="glow-orb glow-orb-2"></div>
+                            <div class="glow-orb glow-orb-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section" id="services">
+            <div class="container">
+                <h2 class="section-title fade-in">Our Services</h2>
+                <div class="services-grid">
+                    <div class="service-card fade-in">
+                        <div class="service-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <h3 class="service-title" style="direction: ltr; text-align: left; font-family: 'Arial', sans-serif;">Social Media Management</h3>
+                        <p class="service-description" style="direction: ltr; text-align: left; font-family: 'Arial', sans-serif;">Professional management of your social media presence across all platforms with engaging content and strategic growth.</p>
+                    </div>
+                    <div class="service-card fade-in">
+                        <div class="service-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3 class="service-title" style="direction: ltr; text-align: left; font-family: 'Arial', sans-serif;">Logo Design</h3>
+                        <p class="service-description" style="direction: ltr; text-align: left; font-family: 'Arial', sans-serif;">Creative and memorable logo designs that perfectly represent your brand identity and values.</p>
+                    </div>
+                    <div class="service-card fade-in">
+                        <div class="service-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <h3 class="service-title" style="direction: ltr; text-align: left; font-family: 'Arial', sans-serif;">Page Sponsorship</h3>
+                        <p class="service-description" style="direction: ltr; text-align: left; font-family: 'Arial', sans-serif;">Strategic advertising campaigns to boost your reach and attract your target audience effectively.</p>
+                    </div>
+                    <div class="service-card fade-in">
+                        <div class="service-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3 class="service-title" style="direction: ltr; text-align: left; font-family: 'Arial', sans-serif;">IT Problem Solving</h3>
+                        <p class="service-description" style="direction: ltr; text-align: left; font-family: 'Arial', sans-serif;">Comprehensive IT support and solutions to keep your business running smoothly and efficiently.</p>
+                    </div>
+                    <div class="service-card fade-in">
+                        <div class="service-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3 class="service-title" style="direction: ltr; text-align: left; font-family: 'Arial', sans-serif;">Security Camera Systems</h3>
+                        <p class="service-description" style="direction: ltr; text-align: left; font-family: 'Arial', sans-serif;">Professional installation and maintenance of surveillance systems for your business security needs.</p>
+                    </div>
+                    <div class="service-card fade-in">
+                        <div class="service-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h3 class="service-title" style="direction: ltr; text-align: left; font-family: 'Arial', sans-serif;">Graphic Design & Motion Graphics</h3>
+                        <p class="service-description" style="direction: ltr; text-align: left; font-family: 'Arial', sans-serif;">Professional graphic design services including brochures, banners, business cards, and dynamic motion graphics with video animations for enhanced brand storytelling.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section" id="about">
+            <div class="container">
+                <h2 class="section-title fade-in">Why Choose Cro Agency?</h2>
+                <div class="about-content">
+                    <div class="about-text fade-in">
+                        <h3 style="color: var(--primary-red); margin-bottom: 1rem; direction: ltr; text-align: left; font-family: 'Arial', sans-serif;">Why Do You Need Social Media?</h3>
+                        <p style="direction: ltr; text-align: left; font-family: 'Arial', sans-serif;">A large portion of the market and customers are now online through pages and digital platforms. Whether for online sales, delivery, or introducing businesses and attracting customers to stores - in both cases, pages can introduce us to buyers and those who need our services.</p>
+                        
+                        <h3 style="color: var(--primary-red); margin-bottom: 1rem; margin-top: 2rem; direction: ltr; text-align: left; font-family: 'Arial', sans-serif;">Our Advantage</h3>
+                        <p style="direction: ltr; text-align: left; font-family: 'Arial', sans-serif;">Instead of hiring one person who may not have complete expertise in all social media aspects, we work as an expert team. For example:</p>
+                        <ul style="margin: 1rem 0; padding-left: 2rem; direction: ltr; text-align: left; font-family: 'Arial', sans-serif;">
+                            <li>A photography expert takes professional product photos</li>
+                            <li>A social media specialist creates engaging posts</li>
+                            <li>A graphic design expert creates beautiful post designs</li>
+                        </ul>
+                        <p style="direction: ltr; text-align: left; font-family: 'Arial', sans-serif;">This ensures our work is more professional and beautiful, while being more cost-effective than hiring a full-time employee who certainly won't be an expert in everything.</p>
+                    </div>
+                    <div class="about-visual fade-in">
+                        <div class="stats-grid">
+                            <div class="stat-item scale-in">
+                                <div class="stat-number">500+</div>
+                                <div class="stat-label">Happy Clients</div>
+                            </div>
+                            <div class="stat-item scale-in">
+                                <div class="stat-number">1000+</div>
+                                <div class="stat-label">Projects Completed</div>
+                            </div>
+                            <div class="stat-item scale-in">
+                                <div class="stat-number">24/7</div>
+                                <div class="stat-label">Support Available</div>
+                            </div>
+                            <div class="stat-item scale-in">
+                                <div class="stat-number">5+</div>
+                                <div class="stat-label">Years Experience</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Offers Section -->
+        <section class="section" id="offers">
+            <div class="container">
+                <h2 class="section-title fade-in">Special Offers & Packages</h2>
+                <div class="offers-grid">
+                    <div class="offer-card fade-in">
+                        <div class="offer-header">
+                            <h3 class="offer-title">Starter Package</h3>
+                            <div class="offer-price">$99/mo</div>
+                        </div>
+                        <div class="offer-body">
+                            <ul class="offer-features">
+                                <li>4 Video Reels</li>
+                                <li>10 Photography Images</li>
+                                <li>2 Graphic Design Posts</li>
+                                <li>10 Stories</li>
+                                <li>Caption Writing for Posts</li>
+                                <li>Profile Setup</li>
+                                <li>Highlights Creation</li>
+                            </ul>
+                            <button class="offer-button" data-package="Starter Package">Choose Plan</button>
+                        </div>
+                    </div>
+                    <div class="offer-card fade-in">
+                        <div class="offer-header">
+                            <h3 class="offer-title">Standard Package</h3>
+                            <div class="offer-price">$149/mo</div>
+                        </div>
+                        <div class="offer-body">
+                            <ul class="offer-features">
+                                <li>6 Video Reels</li>
+                                <li>15 Images</li>
+                                <li>4 Photography Images</li>
+                                <li>15 Stories</li>
+                                <li>Caption Writing for Posts</li>
+                                <li>Profile Setup</li>
+                                <li>Highlights Creation</li>
+                            </ul>
+                            <button class="offer-button" data-package="Standard Package">Choose Plan</button>
+                        </div>
+                    </div>
+                    <div class="offer-card fade-in">
+                        <div class="offer-header">
+                            <h3 class="offer-title">Premium Package</h3>
+                            <div class="offer-price">$199/mo</div>
+                        </div>
+                        <div class="offer-body">
+                            <ul class="offer-features">
+                                <li>10 Video Reels</li>
+                                <li>25 Images</li>
+                                <li>8 Photography Images</li>
+                                <li>25 Stories</li>
+                                <li>Caption Writing for Posts</li>
+                                <li>Profile Setup</li>
+                                <li>Highlights Creation</li>
+                            </ul>
+                            <button class="offer-button" data-package="Premium Package">Choose Plan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section" id="contact">
+            <div class="container">
+                <h2 class="section-title fade-in">Contact Us</h2>
+                <div style="display: flex; justify-content: center; gap: 2rem; max-width: 600px; margin: 0 auto; flex-wrap: wrap;">
+                    
+                    <!-- WhatsApp -->
+                    <a href="https://api.whatsapp.com/send?phone=9647769633127&text=سڵاو، دەمەوێت زیاتر بزانم دەربارەی خزمەتگوزاریەکانتان" target="_blank" style="text-decoration: none;">
+                        <div style="background: linear-gradient(135deg, #25d366 0%, #128c7e 100%); padding: 1.5rem; border-radius: 50%; text-align: center; box-shadow: 0 15px 35px rgba(37, 211, 102, 0.4); transition: all 0.5s ease; position: relative; overflow: hidden; width: 90px; height: 90px; display: flex; align-items: center; justify-content: center;" class="fade-in contact-card">
+                            <div style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%); animation: socialFloat 4s ease-in-out infinite;"></div>
+                            <div style="position: relative; z-index: 2;">
+                                <div style="font-size: 2.2rem; color: white; animation: socialBounce 3s ease-in-out infinite;">
+                                    <i class="fab fa-whatsapp"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Telegram -->
+                    <a href="https://t.me/+9647769633127" target="_blank" style="text-decoration: none;">
+                        <div style="background: linear-gradient(135deg, #0088cc 0%, #005577 100%); padding: 1.5rem; border-radius: 50%; text-align: center; box-shadow: 0 15px 35px rgba(0, 136, 204, 0.4); transition: all 0.5s ease; position: relative; overflow: hidden; width: 90px; height: 90px; display: flex; align-items: center; justify-content: center;" class="fade-in contact-card">
+                            <div style="position: absolute; top: -50%; right: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%); animation: socialFloat 4s ease-in-out infinite 1s;"></div>
+                            <div style="position: relative; z-index: 2;">
+                                <div style="font-size: 2.2rem; color: white; animation: socialBounce 3s ease-in-out infinite 0.5s;">
+                                    <i class="fab fa-telegram-plane"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/cro._.agency/?utm_source=ig_web_button_share_sheet" target="_blank" style="text-decoration: none;">
+                        <div style="background: linear-gradient(135deg, #e4405f 0%, #833ab4 50%, #fccc63 100%); padding: 1.5rem; border-radius: 50%; text-align: center; box-shadow: 0 15px 35px rgba(228, 64, 95, 0.4); transition: all 0.5s ease; position: relative; overflow: hidden; width: 90px; height: 90px; display: flex; align-items: center; justify-content: center;" class="fade-in contact-card">
+                            <div style="position: absolute; bottom: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%); animation: socialFloat 4s ease-in-out infinite 2s;"></div>
+                            <div style="position: relative; z-index: 2;">
+                                <div style="font-size: 2.2rem; color: white; animation: socialBounce 3s ease-in-out infinite 1s;">
+                                    <i class="fab fa-instagram"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- TikTok -->
+                    <a href="https://www.tiktok.com/@cro.agency?_t=ZS-8zrkwiz1PrG&_r=1" target="_blank" style="text-decoration: none;">
+                        <div style="background: linear-gradient(135deg, #000000 0%, #ff0050 50%, #00f2ea 100%); padding: 1.5rem; border-radius: 50%; text-align: center; box-shadow: 0 15px 35px rgba(255, 0, 80, 0.4); transition: all 0.5s ease; position: relative; overflow: hidden; width: 90px; height: 90px; display: flex; align-items: center; justify-content: center;" class="fade-in contact-card">
+                            <div style="position: absolute; bottom: -50%; right: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%); animation: socialFloat 4s ease-in-out infinite 3s;"></div>
+                            <div style="position: relative; z-index: 2;">
+                                <div style="font-size: 2.2rem; color: white; animation: socialBounce 3s ease-in-out infinite 1.5s;">
+                                    <i class="fab fa-tiktok"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+
+                <!-- Custom Animation Styles -->
+                <style>
+                    @keyframes socialFloat {
+                        0%, 100% { 
+                            transform: translateY(0px) rotate(0deg); 
+                            opacity: 0.8;
+                        }
+                        50% { 
+                            transform: translateY(-20px) rotate(180deg); 
+                            opacity: 1;
+                        }
+                    }
+
+                    @keyframes socialBounce {
+                        0%, 100% { 
+                            transform: translateY(0px) scale(1) rotate(0deg); 
+                        }
+                        25% { 
+                            transform: translateY(-10px) scale(1.1) rotate(-5deg); 
+                        }
+                        50% { 
+                            transform: translateY(-5px) scale(1.05) rotate(5deg); 
+                        }
+                        75% { 
+                            transform: translateY(-2px) scale(1.02) rotate(-2deg); 
+                        }
+                    }
+
+                    .contact-card:hover {
+                        transform: translateY(-20px) scale(1.1) rotate(10deg) !important;
+                        box-shadow: 0 25px 50px rgba(0,0,0,0.3) !important;
+                    }
+
+                    .contact-card:hover div[style*="font-size: 3rem"] {
+                        animation: socialSpin 1s ease-in-out !important;
+                        color: #ffeb3b !important;
+                        text-shadow: 0 0 30px rgba(255,255,255,1) !important;
+                    }
+
+                    @keyframes socialSpin {
+                        0% { transform: rotate(0deg) scale(1); }
+                        25% { transform: rotate(90deg) scale(1.3); }
+                        50% { transform: rotate(180deg) scale(1.1); }
+                        75% { transform: rotate(270deg) scale(1.3); }
+                        100% { transform: rotate(360deg) scale(1); }
+                    }
+
+                    /* Responsive Layout */
+                    @media (max-width: 768px) {
+                        .section#contact div[style*="display: flex"] {
+                            flex-direction: row !important;
+                            justify-content: center !important;
+                            align-items: center !important;
+                            gap: 1rem !important;
+                            flex-wrap: wrap !important;
+                        }
+                        
+                        .section#contact div[style*="width: 90px"] {
+                            width: 70px !important;
+                            height: 70px !important;
+                        }
+                        
+                        .section#contact div[style*="font-size: 2.2rem"] {
+                            font-size: 1.8rem !important;
+                        }
+                    }
+                </style>
+            </div>
+        </section>
+    </div>
+
+    <!-- Kurdish Version -->
+    <div class="lang-section kurdish-text" id="content-ku">
+        <!-- Hero Section -->
+        <section class="hero" id="home-ku">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>بازرگانیەکەت بگۆڕە بە جێگەیەکی دیجیتاڵی نایاب</h1>
+                    <p>ئێمە دامەزراوەیەکی چارەسەرخوازین کە تەرخان کراوە بۆ یارمەتیدانی بازرگانیەکان لە بەردەوامبوون، پارێزراوبوون و بینراوبوون. لە ناوەڕۆکدا ئێمە بوونمان هەیە بۆ ئاسانکردنەوەی ئەو تەحەدا دیجیتاڵی و تەکنیکیانەی بازرگانیەکان بەرەوڕوویان دەبنەوە ، بۆ ئەوەی کڕیارەکانمان سەرنج بخەنە <br> سەر بازرگانیەکانیان - بەرێوبردن و گەشەکردنی بازرگانیەکانیان.</p>
+                    <a href="#offers" class="cta-button">
+                        <i class="fas fa-rocket"></i> ئەمڕۆ دەست پێ بکە
+                    </a>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-circle">
+                        <div class="hero-image-container">
+                            <img src="cro.jpg" alt="Cro Agency Logo" class="hero-logo">
+                            <div class="animated-border"></div>
+                            <div class="explosion-bubble explosion-bubble-ku">
+                                <div class="bubble-text">بێخەم بە ئێمە کارەکەت ئاسانتر دەکەین</div>
+                            </div>
+                            <div class="glow-orb glow-orb-1"></div>
+                            <div class="glow-orb glow-orb-2"></div>
+                            <div class="glow-orb glow-orb-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section" id="services-ku">
+            <div class="container">
+                <h2 class="section-title fade-in">خزمەتگوزاریەکانمان</h2>
+                <div class="services-grid">
+                    <div class="service-card fade-in">
+                        <div class="service-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <h3 class="service-title" style="direction: rtl; text-align: right; font-family: 'Kurdi', Arial, sans-serif;">بەڕێوەبردنی سۆشیاڵ میدیا</h3>
+                        <p class="service-description" style="direction: rtl; text-align: right; font-family: 'Kurdi', Arial, sans-serif;">بەڕێوەبردنی پڕۆفیشناڵی ئامادەبوونی سۆشیاڵ میدیاکەت لە هەموو پلاتفۆرمەکاندا لەگەڵ ناوەڕۆکی سەرنجڕاکێش و ستراتیژیەتی گەشەکردن.</p>
+                    </div>
+                    <div class="service-card fade-in">
+                        <div class="service-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3 class="service-title" style="direction: rtl; text-align: right; font-family: 'Kurdi', Arial, sans-serif;">دروستکردنی لۆگۆ</h3>
+                        <p class="service-description" style="direction: rtl; text-align: right; font-family: 'Kurdi', Arial, sans-serif;">دیزاینی لۆگۆی داهێنەر و لەبیرچوونەوە کە بە تەواوی نوێنەرایەتی ناسنامە و بەهاکانی برانەکەت دەکات.</p>
+                    </div>
+                    <div class="service-card fade-in">
+                        <div class="service-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <h3 class="service-title" style="direction: rtl; text-align: right; font-family: 'Kurdi', Arial, sans-serif;">سپۆنسەرکردنی پەیج</h3>
+                        <p class="service-description" style="direction: rtl; text-align: right; font-family: 'Kurdi', Arial, sans-serif;">کەمپینی ڕیکلامکردنی ستراتیژی بۆ زیادکردنی گەیشتنت و ڕاکێشانی ئامانجی تایبەتەکەت بە شێوەیەکی کاریگەر.</p>
+                    </div>
+                    <div class="service-card fade-in">
+                        <div class="service-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3 class="service-title" style="direction: rtl; text-align: right; font-family: 'Kurdi', Arial, sans-serif;">چارەسەرکردنی کێشەی IT</h3>
+                        <p class="service-description" style="direction: rtl; text-align: right; font-family: 'Kurdi', Arial, sans-serif;">پشتگیری و چارەسەری تەواوی IT بۆ ئەوەی بازرگانیەکەت بە نەرمی و کاریگەری بەردەوام بێت.</p>
+                    </div>
+                    <div class="service-card fade-in">
+                        <div class="service-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3 class="service-title" style="direction: rtl; text-align: right; font-family: 'Kurdi', Arial, sans-serif;">کامێرای چاودێری</h3>
+                        <p class="service-description" style="direction: rtl; text-align: right; font-family: 'Kurdi', Arial, sans-serif;">دامەزراندن و چاکردنەوەی پڕۆفیشناڵی سیستەمی چاودێری بۆ پێداویستیەکانی ئاسایشی بازرگانیەکەت.</p>
+                    </div>
+                    <div class="service-card fade-in">
+                        <div class="service-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h3 class="service-title" style="direction: rtl; text-align: right; font-family: 'Kurdi', Arial, sans-serif;">گرافیک دیزاین و موشن گرافیک</h3>
+                        <p class="service-description" style="direction: rtl; text-align: right; font-family: 'Kurdi', Arial, sans-serif;">خزمەتگوزاری گرافیک دیزاینی پڕۆفیشناڵ لەوانە پۆستەر، بانەر، کارتی کار و موشن گرافیک و ئەنیمەیشنی ڤیدیۆی بەهێز بۆ باشترکردنی چیرۆکگێڕانی برانەکەت.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section" id="about-ku">
+            <div class="container">
+                <h2 class="section-title fade-in">بۆچی کرۆ ئاجێنسی هەڵبژێریت؟</h2>
+                <div class="about-content">
+                    <div class="about-text fade-in">
+                        <h3 style="color: var(--primary-red); margin-bottom: 1rem; direction: rtl; text-align: right; font-family: 'Kurdi', Arial, sans-serif;">بۆچی پێویستیان بە سۆشیاڵ میدیایە؟</h3>
+                        <p style="direction: rtl; text-align: right; font-family: 'Kurdi', Arial, sans-serif;">بەشێکی زۆری بازاڕ و کڕیار ئێستا لە ڕێی پەیج و ئۆنلاینەوەیە چ بە فرۆشتنی ئۆنلاین و گەیاندن چ بۆ ناساندنی ئیشەکان و ڕاکێشانی موشتەری بۆ ناو دووکان لە هەردوو بارەکەیا پەیج ئەتوانێ بمانناسێنێ بە کڕیار و ئەو کەسانەی پێویستیان بە ئیشەکانمانە.</p>
+                        
+                        <h3 style="color: var(--primary-red); margin-bottom: 1rem; margin-top: 2rem; direction: rtl; text-align: right; font-family: 'Kurdi', Arial, sans-serif;">سوودی ئێمە چییە؟</h3>
+                        <p style="direction: rtl; text-align: right; font-family: 'Kurdi', Arial, sans-serif;">لە بری ئەوەی ١ کەس کە لەوانەیە شارەزایی تەواوی هەموو ئیشەکانی سۆشیاڵمیدیای نییە ئیشەکانمان بۆ بکا بە تیمێکی شارەزا ئیشەکان ئەکەین بە نموونە:</p>
+                        <ul style="margin: 1rem 0; padding-right: 2rem; direction: rtl; text-align: right; font-family: 'Kurdi', Arial, sans-serif;">
+                            <li>کەسێکی شارەزای وێنە گرتن ڕەسمی بەرهەمەکانمان بۆ بگرێت</li>
+                            <li>کەسێکی شارەزای سۆشیاڵ میدیا پۆستەکانمان بۆ بکات</li>
+                            <li>کەسێکی شارەزای دیزاین و گرافیک دیزاینی پۆستەکانمان بۆ بکات</li>
+                        </ul>
+                        <p style="direction: rtl; text-align: right; font-family: 'Kurdi', Arial, sans-serif;">بە دڵنیاییەوە ئیشەکەمان پڕۆفیشناڵتر و جوانتر ئەبێت و تێچووشی کەمترە لەچاو ئەوەی مووچەیەکی سابت بۆ ١ کارمەند دابنرێت کە بە دڵنیاییەوە شارەزای هەموو ئیشەکان نییە.</p>
+                    </div>
+                    <div class="about-visual fade-in">
+                        <div class="stats-grid">
+                            <div class="stat-item scale-in">
+                                <div class="stat-number">500+</div>
+                                <div class="stat-label">کڕیاری ڕازی</div>
+                            </div>
+                            <div class="stat-item scale-in">
+                                <div class="stat-number">1000+</div>
+                                <div class="stat-label">پڕۆژەی تەواوکراو</div>
+                            </div>
+                            <div class="stat-item scale-in">
+                                <div class="stat-number">24/7</div>
+                                <div class="stat-label">پشتگیری بەردەستە</div>
+                            </div>
+                            <div class="stat-item scale-in">
+                                <div class="stat-number">5+</div>
+                                <div class="stat-label">ساڵ ئەزموون</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Offers Section -->
+        <section class="section" id="offers-ku">
+            <div class="container">
+                <h2 class="section-title fade-in">پێشکەشکراوە تایبەتەکان و پاکێجەکان</h2>
+                <div class="offers-grid">
+                    <div class="offer-card fade-in">
+                        <div class="offer-header">
+                            <h3 class="offer-title">ئۆفەری بنەرەت</h3>
+                            <div class="offer-price">$99/مانگ</div>
+                        </div>
+                        <div class="offer-body">
+                            <ul class="offer-features">
+                                <li>٤ ڤیدیۆ ریڵ</li>
+                                <li>١٠ وێنەی فۆتۆگرافی</li>
+                                <li>٢ وێنەی گرافیک</li>
+                                <li>١٠ ستۆری</li>
+                                <li>نوسینی کاپشن بۆ پۆستەکان</li>
+                                <li>ڕێخستنی پرۆفایل</li>
+                                <li>دروستکردنی هایلایت</li>
+                            </ul>
+                            <button class="offer-button" data-package="ئۆفەری بنەرەت">پلانەکە هەڵبژێرە</button>
+                        </div>
+                    </div>
+                    <div class="offer-card fade-in">
+                        <div class="offer-header">
+                            <h3 class="offer-title">ئۆفەری ناوەند</h3>
+                            <div class="offer-price">$149/مانگ</div>
+                        </div>
+                        <div class="offer-body">
+                            <ul class="offer-features">
+                                <li>٦ ڤیدیۆ ریڵ</li>
+                                <li>١٥ وێنە</li>
+                                <li>٤ وێنەی فۆتۆگرافی</li>
+                                <li>١٥ ستۆری</li>
+                                <li>نوسینی کاپشن بۆ پۆستەکان</li>
+                                <li>ڕێخستنی پرۆفایل</li>
+                                <li>دروستکردنی هایلایت</li>
+                            </ul>
+                            <button class="offer-button" data-package="ئۆفەری ناوەند">پلانەکە هەڵبژێرە</button>
+                        </div>
+                    </div>
+                    <div class="offer-card fade-in">
+                        <div class="offer-header">
+                            <h3 class="offer-title">ئۆفەری تایبەت</h3>
+                            <div class="offer-price">$199/مانگ</div>
+                        </div>
+                        <div class="offer-body">
+                            <ul class="offer-features">
+                                <li>١٠ ڤیدیۆ ریڵ</li>
+                                <li>٢٥ وێنە</li>
+                                <li>٨ وێنەی فۆتۆگرافی</li>
+                                <li>٢٥ ستۆری</li>
+                                <li>نوسینی کاپشن بۆ پۆستەکان</li>
+                                <li>ڕێخستنی پرۆفایل</li>
+                                <li>دروستکردنی هایلایت</li>
+                            </ul>
+                            <button class="offer-button" data-package="ئۆفەری تایبەت">پلانەکە هەڵبژێرە</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section" id="contact-ku">
+            <div class="container">
+                <h2 class="section-title fade-in">پەیوەندیمان پێوە بکەن</h2>
+                <div style="display: flex; justify-content: center; gap: 2rem; max-width: 600px; margin: 0 auto; flex-wrap: wrap;">
+                    
+                    <!-- WhatsApp -->
+                    <a href="https://api.whatsapp.com/send?phone=9647769633127&text=سڵاو، دەمەوێت زیاتر بزانم دەربارەی خزمەتگوزاریەکانتان" target="_blank" style="text-decoration: none;">
+                        <div style="background: linear-gradient(135deg, #25d366 0%, #128c7e 100%); padding: 1.5rem; border-radius: 50%; text-align: center; box-shadow: 0 15px 35px rgba(37, 211, 102, 0.4); transition: all 0.5s ease; position: relative; overflow: hidden; width: 90px; height: 90px; display: flex; align-items: center; justify-content: center;" class="fade-in contact-card">
+                            <div style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%); animation: socialFloat 4s ease-in-out infinite;"></div>
+                            <div style="position: relative; z-index: 2;">
+                                <div style="font-size: 2.2rem; color: white; animation: socialBounce 3s ease-in-out infinite;">
+                                    <i class="fab fa-whatsapp"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Telegram -->
+                    <a href="https://t.me/+9647769633127" target="_blank" style="text-decoration: none;">
+                        <div style="background: linear-gradient(135deg, #0088cc 0%, #005577 100%); padding: 1.5rem; border-radius: 50%; text-align: center; box-shadow: 0 15px 35px rgba(0, 136, 204, 0.4); transition: all 0.5s ease; position: relative; overflow: hidden; width: 90px; height: 90px; display: flex; align-items: center; justify-content: center;" class="fade-in contact-card">
+                            <div style="position: absolute; top: -50%; right: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%); animation: socialFloat 4s ease-in-out infinite 1s;"></div>
+                            <div style="position: relative; z-index: 2;">
+                                <div style="font-size: 2.2rem; color: white; animation: socialBounce 3s ease-in-out infinite 0.5s;">
+                                    <i class="fab fa-telegram-plane"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/cro._.agency/?utm_source=ig_web_button_share_sheet" target="_blank" style="text-decoration: none;">
+                        <div style="background: linear-gradient(135deg, #e4405f 0%, #833ab4 50%, #fccc63 100%); padding: 1.5rem; border-radius: 50%; text-align: center; box-shadow: 0 15px 35px rgba(228, 64, 95, 0.4); transition: all 0.5s ease; position: relative; overflow: hidden; width: 90px; height: 90px; display: flex; align-items: center; justify-content: center;" class="fade-in contact-card">
+                            <div style="position: absolute; bottom: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%); animation: socialFloat 4s ease-in-out infinite 2s;"></div>
+                            <div style="position: relative; z-index: 2;">
+                                <div style="font-size: 2.2rem; color: white; animation: socialBounce 3s ease-in-out infinite 1s;">
+                                    <i class="fab fa-instagram"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- TikTok -->
+                    <a href="https://www.tiktok.com/@cro.agency?_t=ZS-8zrkwiz1PrG&_r=1" target="_blank" style="text-decoration: none;">
+                        <div style="background: linear-gradient(135deg, #000000 0%, #ff0050 50%, #00f2ea 100%); padding: 1.5rem; border-radius: 50%; text-align: center; box-shadow: 0 15px 35px rgba(255, 0, 80, 0.4); transition: all 0.5s ease; position: relative; overflow: hidden; width: 90px; height: 90px; display: flex; align-items: center; justify-content: center;" class="fade-in contact-card">
+                            <div style="position: absolute; bottom: -50%; right: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%); animation: socialFloat 4s ease-in-out infinite 3s;"></div>
+                            <div style="position: relative; z-index: 2;">
+                                <div style="font-size: 2.2rem; color: white; animation: socialBounce 3s ease-in-out infinite 1.5s;">
+                                    <i class="fab fa-tiktok"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div style="padding-top: -1rem; margin-top: -0.5rem;">
+                <p style="font-size: 0.75rem; margin: 0; line-height: 1.4; opacity: 0.85; font-weight: 300; text-align: center;">
+                    Designed by Tebin Faruq<br>
+                    &copy; 2025 Cro Agency. All rights reserved
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Language Switching with Beautiful Effects
+        function switchLanguage(lang, buttonElement) {
+            // Beautiful transition effects
+            showLanguageTransition();
+            
+            // Add ripple effect to clicked button
+            if (buttonElement) {
+                addRippleEffect(buttonElement);
+            }
+            
+            const sections = document.querySelectorAll('.lang-section');
+            const langBtns = document.querySelectorAll('.lang-btn');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const navbar = document.querySelector('.navbar');
+            const navContainer = document.querySelector('.nav-container');
+            
+            // Close mobile menu if open during language switch
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const navMenu = document.getElementById('nav-menu');
+            if (mobileMenuBtn && navMenu && navMenu.classList.contains('mobile-active')) {
+                mobileMenuBtn.classList.remove('active');
+                navMenu.classList.remove('mobile-active');
+                document.body.style.overflow = '';
+            }
+            
+            // Delay the actual language switch for beautiful effect
+            setTimeout(() => {
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === `content-${lang}`) {
+                        section.classList.add('active');
+                    }
+                });
+                
+                // Update all language buttons (desktop and mobile)
+                langBtns.forEach(btn => {
+                    btn.classList.remove('active');
+                    if ((lang === 'en' && btn.textContent === 'EN') || 
+                        (lang === 'ku' && btn.textContent === 'کوردی')) {
+                        btn.classList.add('active');
+                    }
+                });
+                
+                // Update navigation text
+                navLinks.forEach(link => {
+                    const text = link.getAttribute(`data-${lang}`);
+                    if (text) {
+                        link.textContent = text;
+                    }
+                });
+                
+                // Set direction and font based on language with smooth transition
+                document.body.style.transition = 'all 0.3s ease';
+                
+                if (lang === 'ku') {
+                    document.body.style.direction = 'rtl';
+                    document.body.setAttribute('dir', 'rtl');
+                    document.body.classList.add('kurdish-active');
+                    document.body.classList.remove('english-active');
+                    document.body.style.fontFamily = 'Kurdi, Arial, sans-serif';
+                    // Keep navbar always LTR (left to right) but reverse flex direction in CSS
+                    if (navContainer) navContainer.style.direction = 'ltr';
+                    if (navbar) navbar.style.direction = 'ltr';
+                    navLinks.forEach(link => {
+                        link.style.fontFamily = 'Kurdi, Arial, sans-serif';
+                    });
+                } else {
+                    document.body.style.direction = 'ltr';
+                    document.body.setAttribute('dir', 'ltr');
+                    document.body.classList.add('english-active');
+                    document.body.classList.remove('kurdish-active');
+                    document.body.style.fontFamily = 'Arial, sans-serif';
+                // Keep navbar LTR
+                if (navContainer) navContainer.style.direction = 'ltr';
+                if (navbar) navbar.style.direction = 'ltr';
+                navLinks.forEach(link => {
+                    link.style.fontFamily = 'Arial, sans-serif';
+                });
+            }
+            
+            // Reset transition after change
+            setTimeout(() => {
+                document.body.style.transition = '';
+            }, 300);
+            }, 200); // Delay for beautiful effect
+        }
+
+        // Beautiful transition overlay effect
+        function showLanguageTransition() {
+            const overlay = document.getElementById('langOverlay');
+            const particles = document.getElementById('langParticles');
+            
+            // Show overlay with animation
+            overlay.classList.add('active');
+            
+            // Create floating particles
+            createFloatingParticles();
+            particles.classList.add('active');
+            
+            // Hide effects after animation
+            setTimeout(() => {
+                overlay.classList.remove('active');
+                particles.classList.remove('active');
+                clearParticles();
+            }, 1000);
+        }
+
+        // Create beautiful floating particles
+        function createFloatingParticles() {
+            const particles = document.getElementById('langParticles');
+            particles.innerHTML = ''; // Clear existing particles
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = (Math.random() * 0.8) + 's';
+                particle.style.animationDuration = (1 + Math.random() * 0.5) + 's';
+                particles.appendChild(particle);
+            }
+        }
+
+        // Clear particles after animation
+        function clearParticles() {
+            const particles = document.getElementById('langParticles');
+            setTimeout(() => {
+                particles.innerHTML = '';
+            }, 1200);
+        }
+
+        // Add ripple effect to language button
+        function addRippleEffect(button) {
+            button.classList.add('ripple-effect');
+            setTimeout(() => {
+                button.classList.remove('ripple-effect');
+            }, 800);
+        }
+
+        // Smooth scrolling for navigation links
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const ctaButtons = document.querySelectorAll('.cta-button');
+            
+            // Navigation links smooth scrolling
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const currentLang = document.querySelector('.lang-section.active').id.split('-')[1];
+                    let actualTargetId = targetId;
+                    
+                    if (currentLang === 'ku' && targetId !== '#home') {
+                        actualTargetId = targetId + '-ku';
+                    }
+                    
+                    const targetElement = document.querySelector(actualTargetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // CTA buttons smooth scrolling
+            ctaButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const currentLang = document.querySelector('.lang-section.active').id.split('-')[1];
+                    let actualTargetId = targetId;
+                    
+                    if (currentLang === 'ku' && targetId !== '#home') {
+                        actualTargetId = targetId + '-ku';
+                    }
+                    
+                    const targetElement = document.querySelector(actualTargetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+
+        // Scroll animations
+        function isElementInViewport(el) {
+            const rect = el.getBoundingClientRect();
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+            );
+        }
+
+        function handleScrollAnimations() {
+            const elements = document.querySelectorAll('.fade-in, .scale-in');
+            elements.forEach(element => {
+                if (isElementInViewport(element) || window.pageYOffset + window.innerHeight >= element.offsetTop + 100) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // Navbar background on scroll
+        function handleNavbarScroll() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(26, 26, 26, 0.98)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.background = 'rgba(26, 26, 26, 0.95)';
+                navbar.style.boxShadow = 'none';
+            }
+        }
+
+        // Event listeners
+        window.addEventListener('scroll', function() {
+            handleScrollAnimations();
+            handleNavbarScroll();
+        });
+
+        window.addEventListener('load', function() {
+            handleScrollAnimations();
+        });
+
+        window.addEventListener('resize', function() {
+            handleScrollAnimations();
+        });
+
+        // CTA button interactions
+        document.querySelectorAll('.cta-button, .offer-button, .submit-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (this.classList.contains('offer-button')) {
+                    e.preventDefault();
+                    
+                    // Get package name from data attribute
+                    const packageName = this.getAttribute('data-package');
+                    const phoneNumber = '9647769633127'; // International format for Iraq
+                    
+                    // Create WhatsApp message
+                    let message = '';
+                    if (packageName) {
+                        if (packageName.includes('بنەرەت')) {
+                            message = `سڵاو بەرێز، دەمەوێت ${packageName} هەڵبژێرم بۆ بەڕێوەبردنی سۆشیاڵ میدیای بزنسەکەم. دەمەوێت زیاتر بزانم دەربارەی ئەم پاکێجە.`;
+                        } else if (packageName.includes('Starter')) {
+                            message = `سڵاو بەرێز، دەمەوێت ${packageName} هەڵبژێرم بۆ بەڕێوەبردنی سۆشیاڵ میدیای بزنسەکەم. دەمەوێت زیاتر بزانم دەربارەی ئەم پاکێجە.`;
+                        } else if (packageName.includes('ناوەند')) {
+                            message = `سڵاو بەرێز، دەمەوێت ${packageName} هەڵبژێرم بۆ بەڕێوەبردنی سۆشیاڵ میدیای بزنسەکەم. دەمەوێت زیاتر بزانم دەربارەی ئەم پاکێجە.`;
+                        } else if (packageName.includes('Standard')) {
+                            message = `سڵاو بەرێز، دەمەوێت ${packageName} هەڵبژێرم بۆ بەڕێوەبردنی سۆشیاڵ میدیای بزنسەکەم. دەمەوێت زیاتر بزانم دەربارەی ئەم پاکێجە.`;
+                        } else if (packageName.includes('تایبەت')) {
+                            message = `سڵاو بەرێز، دەمەوێت ${packageName} هەڵبژێرم بۆ بەڕێوەبردنی سۆشیاڵ میدیای بزنسەکەم. دەمەوێت زیاتر بزانم دەربارەی ئەم پاکێجە.`;
+                        } else if (packageName.includes('Premium')) {
+                            message = `سڵاو بەرێز، دەمەوێت ${packageName} هەڵبژێرم بۆ بەڕێوەبردنی سۆشیاڵ میدیای بزنسەکەم. دەمەوێت زیاتر بزانم دەربارەی ئەم پاکێجە.`;
+                        }
+                    }
+                    
+                    // Encode message for URL
+                    const encodedMessage = encodeURIComponent(message);
+                    
+                    // Create WhatsApp URL for direct messaging (this will open WhatsApp and pre-fill the message)
+                    const whatsappUrl = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}`;
+                    
+                    // Open WhatsApp directly with message ready to send
+                    window.open(whatsappUrl, '_blank');
+                    
+                    return;
+                }
+                
+                // Add ripple effect
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255,255,255,0.3)';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.6s linear';
+                ripple.style.pointerEvents = 'none';
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Form submission
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your message! We will get back to you soon.');
+                this.reset();
+            });
+        });
+
+        // Initialize animations on load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize language classes
+            const activeSection = document.querySelector('.lang-section.active');
+            if (activeSection && activeSection.id === 'content-ku') {
+                document.body.classList.add('kurdish-active');
+                document.body.classList.remove('english-active');
+            } else {
+                document.body.classList.add('english-active');
+                document.body.classList.remove('kurdish-active');
+            }
+            
+            setTimeout(() => {
+                handleScrollAnimations();
+            }, 100);
+            
+            // Mobile menu functionality
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const navMenu = document.getElementById('nav-menu');
+            
+            if (mobileMenuBtn && navMenu) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    navMenu.classList.toggle('mobile-active');
+                    
+                    // Prevent body scroll when menu is open
+                    if (navMenu.classList.contains('mobile-active')) {
+                        document.body.style.overflow = 'hidden';
+                    } else {
+                        document.body.style.overflow = '';
+                    }
+                });
+                
+                // Close mobile menu when clicking on a link
+                navMenu.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('nav-link')) {
+                        mobileMenuBtn.classList.remove('active');
+                        navMenu.classList.remove('mobile-active');
+                        document.body.style.overflow = '';
+                    }
+                });
+                
+                // Close mobile menu when clicking outside
+                document.addEventListener('click', function(e) {
+                    if (!mobileMenuBtn.contains(e.target) && !navMenu.contains(e.target)) {
+                        mobileMenuBtn.classList.remove('active');
+                        navMenu.classList.remove('mobile-active');
+                        document.body.style.overflow = '';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
